@@ -61,7 +61,7 @@ header ul{
     display: flex;
     justify-content: space-between;
     width: 30%;
-    padding: 15px 15px;
+    padding: 25px 40px;
     border-radius: 50px;
     background-color: rgba(0, 0, 69, 0.326);
     backdrop-filter: blur(10px);
@@ -121,6 +121,8 @@ header ul a:hover{
 .blackhole-box video{
     width: 100%;
     margin-top: -23.5%;
+    object-fit: cover;
+    object-position: 35% center;
 }
 
 .hero{
@@ -139,12 +141,20 @@ header ul a:hover{
 
 .hero-info .hero-info-title{
     color: #72a1de;
-    padding: 8px 5px;
+    padding: 8px 15px; 
     border-radius: 50px;
     border: 1px solid #72a1de94;
-    width: 240px;
+    width: max-content; 
+    white-space: nowrap; 
     background-color: #2200493d;
     box-shadow: 0 0 5px #72a1de84;
+    font-size: 1.2em;
+}
+
+.hero-info .hero-info-title i{
+    font-size: 1.2em;
+    margin-right: 8px;
+    vertical-align: middle;
 }
 
 .hero-info h1{
@@ -214,7 +224,14 @@ header ul a:hover{
     border-radius: 50px;
     cursor: pointer;
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.626);
+    transition: 0.3s ease;
   }
+  
+  .scroll-down:hover {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.9);
+    border-color: white;
+  }
+  
   .scroll-down::before,
   .scroll-down::after {
     content: "";
@@ -279,43 +296,85 @@ header ul a:hover{
 
 .card{
     display: flex;
-    align-items:flex-start;
-    justify-content: center;
+    flex-direction: column; 
+    justify-content: flex-start; 
     position: relative;
     width: auto;
-    height: 40vh;
+    min-height: 40vh; 
     overflow: hidden;
     border: 1px solid gray;
     background-color: #080020b7;
     border-radius: 20px;
     transition: 0.5s;
+    padding: 20px; 
+    box-sizing: border-box; 
 }
 
 .card h1{
-    position: absolute;
+    position: relative; 
     margin: 0;
-    bottom: 40%;
-    left: 5%;
     font-size: 25px;
     z-index: 1;
     color: lightgray;
+    margin-top: 15px; /* CHANGED */
+}
+
+.card p, .experience-description li {
+    background: linear-gradient(to right, #ffffff, #d4d4d4);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .card p{
-    position: absolute;
-    bottom: 3%;
-    left: 5%;
+    position: relative; 
     z-index: 1;
-    max-width: 300px;
-    color: gray;
+    max-width: 100%; 
     font-size: 13px;
     line-height: 20px;
+    margin-top: 10px;
+    text-align: left;
 }
 
 .card img{
     width: 80%;
     height: 50%;
     object-fit: cover;
+    align-self: center; 
+    margin-top: 0; 
+}
+
+.profile-img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center 30%;
+    align-self: center;
+    margin-top: 0;
+    border-radius: 15px;
+    filter: brightness(1.1) contrast(1.05);
+}
+
+/* First card profile image - make it oval */
+.card:first-child img{
+    width: 280px;
+    height: 360px;
+    object-fit: cover;
+    object-position: center 5%;
+    align-self: center;
+    margin-top: 0;
+        border-radius: 0;
+        filter: brightness(1.1) contrast(1.05);
+        border: none;
+}
+
+.tech-stack-img {
+    width: 80%;
+    height: auto;
+    max-height: 250px;
+    object-fit: contain;
+    align-self: center;
+    margin-top: 0;
 }
 
 .card video{
@@ -324,12 +383,32 @@ header ul a:hover{
     height: 50%;
     object-fit: cover;
     mix-blend-mode: lighten;
+    align-self: center; 
+}
+
+.earth-video {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    object-position: center center;
+    mix-blend-mode: lighten;
+    align-self: center;
+    margin-top: 0;
+}
+
+/* Third card globe video - show full without cutting */
+.card:nth-child(3) video{
+    margin-top: 0;
+    width: 100%;
+    height: 320px;
+    object-fit: contain;
+    object-position: center center;
+    mix-blend-mode: lighten;
+    align-self: center;
 }
 
 .card button{
-    position: absolute;
-    bottom: 5%;
-    left: 5%;
+    position: relative; 
     padding: 10px 25px;
     border: 1px solid gray;
     background-color: #0f1217;
@@ -338,6 +417,8 @@ header ul a:hover{
     box-shadow: 0 0 5px lightgray;
     cursor: pointer;
     transition: 0.3s;
+    z-index: 1;
+    margin-top: 15px; 
 }
 
 .card button:hover{
@@ -349,32 +430,88 @@ header ul a:hover{
     box-shadow: 0 0 15px rgb(211, 211, 211);
 }
 
-.card:nth-child(3){
-    grid-row: span 2;
-    height: 83vh;
+/* Experience Card Styles */
+.experience-card {
+    /* display: flex; */
+    flex-direction: column;
+    gap: 20px;
+    margin-left: 80px;
+    padding: 1rem 2rem 2rem 2rem;
 }
 
-.card:nth-child(3) p{
-    bottom: 12%;
+.experience-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: 100%;
+    justify-content: flex-start;
 }
 
-.card:nth-child(3) h1{
-    bottom: 21%;
+.company-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    background: none;
+    border-radius: 0;
+    flex-shrink: 0;
+    margin-left: -40px;
 }
 
-.card:nth-child(4){
-    grid-column: span 2;
+.company-logo i {
+    font-size: 2em;
+    color: white;
 }
 
-.card:nth-child(4) p{
-    max-width: 650px;
+.experience-details h1 {
+    margin: 0;
+    font-size: 22px;
+    color: lightgray;
+    display: inline;
 }
 
-.card:nth-child(4) h1{
-    bottom: 35%;
+.experience-details h2 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #72a1de;
+    font-weight: 600;
 }
 
+.experience-details .duration {
+    margin: 0 0 0 auto;
+    font-size: 14px;
+    color: gray;
+    font-weight: 500;
+    display: inline-block;
+}
 
+.experience-details {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 1;
+}
+
+.experience-details > :first-child,
+.experience-details > .duration {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.experience-description ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.experience-description li {
+    margin-bottom: 12px;
+    line-height: 1.5;
+    color: gray;
+    font-size: 14px;
+}
 
 .my-project{
     display: flex;
@@ -410,7 +547,7 @@ header ul a:hover{
 
 }
 
-.project-vidbox video{
+.project-vidbox img{
     object-fit: cover;
     width: 100%;
     box-shadow: 0 0 10px lightgray;
@@ -418,7 +555,7 @@ header ul a:hover{
     transition: 0.5s;
 }
 
-.project-card video:hover{
+.project-card img:hover{
     box-shadow: 0 0 25px rgb(255, 255, 255);
 }
 
@@ -547,6 +684,11 @@ header ul a:hover{
     align-items: center;
 }
 
+.Designer h1 i {
+    font-size: 50px;
+    margin-right: 10px;
+}
+
 .Designer p{
     line-height: 23px;
 }
@@ -568,6 +710,11 @@ header ul a:hover{
     align-items: center;
 }
 
+.coder h1 i {
+    font-size: 50px;
+    margin-right: 10px;
+}
+
 .coder p{
     line-height: 23px;
 }
@@ -578,6 +725,27 @@ header ul a:hover{
 
     font-size: 50px;
 }
+
+/* NEW: Skill list boxes */
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    max-width: 400px; /* To constrain it a bit */
+}
+
+.skill-list span {
+    background-color: #2200493d; 
+    border: 1px solid #72a1de81;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: lightgray;
+    box-shadow: 0 0 5px #72a1de81;
+    white-space: nowrap;
+}
+
 
 /* SLIDER  */
 
@@ -630,94 +798,19 @@ header ul a:hover{
     filter: grayscale(0);
 }
 
-
-  /* CONTACT SECTION */
-.contact-section{
-    width: 80%;
-    height: 100vh;
+/* NEW: Achievements Section */
+.achievements-section {
     display: flex;
-    justify-content: center;
-    gap: 10%;
+    flex-direction: column;
     align-items: center;
+    width: 80%;
+    margin-top: 100px;
+    margin-bottom: 100px;
     position: relative;
 }
 
-.contact-section h1{
-    position: absolute;
-    top: 10%;
-    left: 40%;
-}
 
-.social-box {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-}
-
-.social-box a{
-    color: lightgray;
-    text-decoration: none;
-    font-size: 20px;
-    text-wrap: nowrap;
-}
-
-.social-box i{
-    color: #7668ff;
-    font-size: 30px;
-    margin-right: 10px;
-}
-
-.social-icons a i{
-    color: white;
-    margin-top: 40px;
-}
-
-.contact-box p{
-    max-width: 400px;
-    margin-top: 30px;
-    margin-bottom: 5px;
-} 
-
-.contact-box input{
-    padding: 7.5px 30px;
-    background-color: lightgray;
-    width: 80%;
-    height: 25px;
-    border: none;
-    outline : none;
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
-}
-
-.contact-box button{
-    margin-top: 30px;
-    color: white;
-    padding: 15px 35px;
-    border-radius: 10px;
-    border: 1px solid #72a1de81;
-    background-color: #2200493d;
-    box-shadow: 0 0 5px #72a1de81;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.contact-box button:hover{
-    opacity: 0.8;
-    box-shadow: 0 0 15px #72a1de81;
-}
-
-.footer{
-    display: flex;
-    justify-content: space-between;
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    left: 0;
-    height: 70px;
-    background-color: rgba(255, 255, 255, 0.121);
-    z-index: 999;
-    padding: 0 3rem;
-}
+/* REMOVED: .footer section */
 
 
 /* BLUR EFFECT ANIMAION */
@@ -880,8 +973,85 @@ header ul a:hover{
 
 
 
+/* STYLES MOVED FROM INDEX.HTML */
+
+.achievements {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 20px 30px;
+    margin-top: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    width: 100%; 
+    max-width: 900px; 
+    box-sizing: border-box; 
+}
 
 
+.achievements ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* --- UPDATED ACHIEVEMENT STYLES --- */
+.achievements li {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    line-height: 1.6;
+}
+
+.achievements li .bx {
+    font-size: 1.5rem;
+    color: #72a1dea2;
+    margin-top: 2px;
+    width: 20px;
+    flex-shrink: 0;
+        border: none;
+        background: none;
+        box-shadow: none;
+    flex-direction: column;
+}
+
+.achievements li strong {
+    font-weight: bold;
+    display: block;
+}
+.achievements li span {
+    color: lightgray;
+    display: block;
+}
+/* --- END OF ACHIEVEMENT STYLES --- */
+
+
+.project-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Style for new <a> tags in header icons */
+header .box-icons { 
+    display: flex;
+    align-items: center;
+}
+header .box-icons a { 
+    color: white; 
+    font-size: 1.8rem; 
+    margin: 0 10px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+header .box-icons a:hover { 
+    color: #72a1dea2; 
+}
+
+
+/* MEDIA QUERIES */
 
 @media (max-aspect-ratio: 16/9){
     .back-vid{
@@ -949,8 +1119,9 @@ header ul a:hover{
         scale: 0.8;
     }
 
-    .contact-section .section-title {
-        left: 30%;
+    /* Added media query for achievements */
+    .achievements li {
+        grid-template-columns: 20px 300px 1fr; /* Adjust for medium */
     }
 }
 
@@ -1021,7 +1192,7 @@ header ul a:hover{
         height: 100%;
     }
 
-    .project-vidbox video{
+    .project-vidbox img{
         width: 250px;
         margin-left: -100px;
     }
@@ -1098,18 +1269,17 @@ header ul a:hover{
         width: 70%;
     }
 
-    .contact-section{
-        flex-direction: column;
-        margin-top: 100px;
-        margin-bottom: 50px;
+    /* Added media query for achievements */
+    .achievements li {
+        grid-template-columns: 20px 1fr; /* Stack on mobile */
+        gap: 10px;
     }
-
-    .footer{
-        font-size: 10px;
+    .achievements li > strong {
+        grid-column: 2; /* Put strong in 2nd column */
     }
-
-    .social-box{
-        margin-left: -90px;
+    .achievements li > span {
+        grid-column: 2; /* Put span in 2nd column */
+        margin-top: 5px;
     }
 }
 
@@ -1171,7 +1341,6 @@ header ul a:hover{
     }
 
     .card h1{
-        bottom: 30%;
         font-size: 5px;
     }
 
@@ -1196,35 +1365,4 @@ header ul a:hover{
         bottom: 0%;
     }
 
-    .contact-section{
-        scale: 0.9;
-        height: 120vh;
-    }
-
-    .contact-section .section-title {
-        top: -30px;
-        left: 25%;
-    }
-
-    .footer{
-        padding: 15px;
-    }
-
-    .footer h1{
-        max-width: 150px;
-    }
-
-    .footer .box-icons{
-        gap: 10px;
-    }
-
-
 }
-
-
-
-
-
-
-
-
